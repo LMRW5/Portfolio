@@ -54,6 +54,7 @@ type Brand = {
 type Experience = {
   title: string;
   organization: Brand;
+  date?: string;
   detail: string;
 };
 
@@ -109,7 +110,8 @@ const currentRoles: CurrentRole[] = [
       href: "https://create.utsc.utoronto.ca/",
       logoSrc: "https://snipboard.io/TpnzfX.jpg",
     },
-    detail: "Leading software developement for team of 7 of CREATE UofT’s 2026-2027 season, building a kareoke coach machine learning application.",
+    date: "September 2026 - Present",
+    detail: "Leading software development for team of 7 of CREATE UofT’s 2026-2027 season, building a karaoke coach machine learning application.",
   },
   {
     title: "Director of Technology",
@@ -120,11 +122,24 @@ const currentRoles: CurrentRole[] = [
       href: "https://www.web3uoft.com/",
       logoSrc: "https://snipboard.io/4O9xAs.jpg",
     },
+    date: "September 2026 - Present",
     detail: "Leading the technology team for Web3 Student Group at UofT, managing current software applications and helping organize Web3's flagship Da-Vinci Hackathon.",
   },
 ];
 
 const experience: Experience[] = [
+  {
+    title: "Technical Project Lead",
+    organization: {
+      name: "Riipen Labs",
+      initials: "Riipen",
+      color: "#a51c30",
+      href: "https://app.riipen.com/experiences/gzYWelVJ?_gl=1*19wlpk7*_gcl_au*ODc3NDE3MzczLjE3OTgwNTY5NTA.",
+      logoSrc: "https://media.riipen.com/store/portal/1299/avatar/large-6d117dd53e001a0c5cab6cfaef7633f3.png",
+    },
+    date: "November 2026 - December 2026",
+    detail: "November 2026 Cohort; Researched script parsing frameworks, and speaker identification machine learning models for the assigned company 'WhatsmyQ'.",
+  },
   {
     title: "CS50x, CS50P and CS50AI",
     organization: {
@@ -134,6 +149,7 @@ const experience: Experience[] = [
       href: "https://www.harvard.edu/",
       logoSrc: "https://media.licdn.com/dms/image/v2/C4E0BAQGYjmmBCvqLmg/company-logo_200_200/company-logo_200_200/0/1631309789389?e=2147483647&v=beta&t=bVN13LelDgaarAXt7VYdmBiIQDPBrbYgN-ED0mTnED0",
     },
+    date: "December 2023 - December 2024",
     detail: "Completed three introductory programs taught by Harvard University's CS50 team, spanning foundational computer science, Python development, and artificial intelligence.",
   },
   {
@@ -145,7 +161,8 @@ const experience: Experience[] = [
       href: "https://sites.google.com/view/23e2/home",
       logoSrc: "https://snipboard.io/0628Rk.jpg",
     },
-    detail: "Managed google ads campagins for cleints, optimized ad performance, and created marketing content for social media platforms.",
+    date: "September 2024 - January 2025",
+    detail: "Managed Google Ads campaigns for clients, optimized ad performance, and created marketing content for social media platforms.",
   },
   {
     title: "Formula One content creator",
@@ -156,18 +173,8 @@ const experience: Experience[] = [
       href: "https://www.instagram.com/skewteria/",
       logoSrc: "https://unblast.com/wp-content/uploads/2025/07/instagram-logo-colored.jpg",
     },
+    date: "August 2025 - August 2026",
     detail: "Produced Formula One videos and posts for Instagram, building a total audience reach of more than 12 million views.",
-  },
-  {
-    title: "Leading to Reading volunteer",
-    organization: {
-      name: "Toronto Public Library",
-      initials: "TPL",
-      color: "#397451",
-      href: "https://tpl.ca/",
-      logoSrc: "https://www.citt.org/_Modules/Zine/40/17087_TPL_2bLogo.jpg",
-    },
-    detail: "Teaching young readers to build confidence with reading through the Toronto Public Library’s Leading to Reading volunteer program.",
   },
   {
     title: "Youth Council Executive",
@@ -178,7 +185,20 @@ const experience: Experience[] = [
       href: "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=788&title=L%27Amoreaux-Community-Recreation-Centre",
       logoSrc: "https://snipboard.io/L19YAB.jpg",
     },
+    date: "November 2024 - May 2026",
     detail: "Organizing community events and programs for youth at the L'Amoreaux community center. Hosted events like a volleyball tournament and a youth paint night.",
+  },
+  {
+    title: "Leading to Reading volunteer",
+    organization: {
+      name: "Toronto Public Library",
+      initials: "TPL",
+      color: "#397451",
+      href: "https://tpl.ca/",
+      logoSrc: "https://www.citt.org/_Modules/Zine/40/17087_TPL_2bLogo.jpg",
+    },
+    date: "July 2023 - August 2026",
+    detail: "Teaching young readers to build confidence with reading through the Toronto Public Library’s Leading to Reading volunteer program.",
   },
 ];
 
@@ -304,6 +324,9 @@ export function Home() {
                     <span aria-hidden="true" className="text-[#7c7469]">at</span>
                     <BrandLink brand={position.organization} />
                   </p>
+                  {position.date && (
+                    <p className="mt-1 font-mono text-xs text-[#7c7469]">{position.date}</p>
+                  )}
                   <p className={`mt-2 ${rowDetail}`}>{position.detail}</p>
                 </li>
               ))}
@@ -322,6 +345,9 @@ export function Home() {
                     <span aria-hidden="true" className="text-[#7c7469]">at</span>
                     <BrandLink brand={item.organization} />
                   </p>
+                  {item.date && (
+                    <p className="mt-1 font-mono text-xs text-[#7c7469]">{item.date}</p>
+                  )}
                   <p className={`mt-2 ${rowDetail}`}>{item.detail}</p>
                 </li>
               ))}

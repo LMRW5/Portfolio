@@ -13,6 +13,62 @@ export interface ExtendedProjectData extends ProjectData {
 }
 
 const projectsData: ExtendedProjectData[] = [
+    {
+    id: "roomcraft",
+    title: "RoomCraft 3D",
+    shortDescription:
+      "AI-powered 3D room modeling app that reconstructs rooms from photos and generates true-to-scale furniture. Placed 2nd @ Grok Bot Hackathon.",
+    fullDescription: `2nd Place out of 400+ participants at the Grok Bot Toronto Hackathon.
+
+RoomCraft 3D is an AI-powered 3D interior modeling and space-planning application that lets you reconstruct a room from a single photo, drop in real-world products at true scale, and rearrange your layout with a voice-enabled AI spatial advisor.
+
+Core Features & Mechanics:
+• Photo-to-3D Room Reconstruction: Upload a room photo (or start from sample rooms) and a Gemini Vision pipeline extracts room dimensions, wall colors, floor finishes (oak, walnut, concrete, light tile), windows, doors, and existing furniture into structured JSON for real-time 3D rendering (~90% reconstruction accuracy).
+• Product Link & Prompt-to-3D Furniture: Paste a retailer URL (IKEA, Amazon, Best Buy) or type a product name like "65-inch LG OLED TV" to parse real-world dimensions and pricing into true-to-scale 3D models tracked in a New Purchases cart.
+• Interactive 3D Layout Engine: Drag and drop furniture across the room with 6-inch grid snapping, 90° rotation, Snap-to-Nearest-Wall alignment, and wall mounting for TVs and shelves across any wall.
+• Real-Time Spatial & Collision Checks: Computes live floor usage (% and sq ft) while flagging overlapping furniture, out-of-bounds placement, blocked door swings, and tight walkways (< 24").
+• Voice AI Layout Advisor: Ask spatial questions (e.g., minimizing TV glare) or give natural-language commands to spawn and rearrange furniture with 1-click Apply Suggestion updates and ElevenLabs text-to-speech responses.
+• Studio Controls: Switch between Orbit dollhouse and Eye-Level camera views, toggle Morning / Golden / Night lighting presets, and auto-save room state to localStorage.
+
+Tech Stack & Architecture:
+• Frontend & 3D: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Three.js, React Three Fiber, @react-three/drei, Lucide Icons.
+• Backend & AI: Next.js API Routes (/api/analyze-room, /api/parse-product, /api/advise-layout, /api/speak), Google Gemini (@google/genai), ElevenLabs TTS (eleven_flash_v2_5).
+
+Key Engineering Highlights:
+• Built a custom spatial geometry utility handling 6-inch grid quantization, 3D bounding-box collision checks, AABB walkway clearance gaps, and wall-mount coordinate projections.
+• Engineered resilient JSON extraction and calibrated offline fallbacks across all AI routes so room scanning, product parsing, and layout rearrangement remain responsive end-to-end.`,
+    image: "https://snipboard.io/6LBCSV.jpg",
+    tags: ["Next.js", "TypeScript", "React Three Fiber", "Three.js", "Gemini API", "ElevenLabs", "Tailwind CSS"],
+    date: "November 2026",
+    teammates: [
+      { name: "Johnathon Zhao", url: "https://www.linkedin.com/in/ACoAAFjx5uoBRyVNSvlznmaKVifmepsBZhin0uU" },
+      { name: "Lucas Bigas", url: "https://www.linkedin.com/in/ACoAADOOrPQBV5d9FXE-pTZHDfA9jQ5yvV2g4tI" },
+      { name: "Cynthia Salazar", url: "https://www.linkedin.com/in/ACoAAFr5lo0B8IyI-6ByVcnRfvp6mLWZFJrkCeo"},
+    ],
+    githubUrl: "https://github.com/LMRW5/Roomcraft",
+    media: [
+      {
+        type: "video",
+        url: "https://youtu.be/rHf3dnFrshQ",
+        title: "Project Demo Video",
+      },
+      {
+        type: "image",
+        url: "https://snipboard.io/Ew71Bu.jpg",
+        title: "Default Empty Space",
+      },
+      {
+        type: "image",
+        url: "https://snipboard.io/SKhx0T.jpg",
+        title: "Auto Parsed Room",
+      },
+      {
+        type: "image",
+        url: "https://snipboard.io/0PJu1t.jpg",
+        title: "Test Image Used for Room Parsing",
+      }
+    ],
+  },
   {
     id: "reshape-it",
     title: "Reshape It",
@@ -29,7 +85,7 @@ See the consequences of design decisions with live estimates for park shadows, e
 Turn community ideas into a shared vision. The Mayor Screen displays proposals independently supported by at least three people as ghosts on the 3D map; opacity and saturation reflect support, with counts and participant share shown alongside. It does not rank or recommend ideas. Merge Ideas combines compatible suggestions into a cohesive spatial proposal—for example, joining green-space ideas into a connected park and promenade while retaining other proposed features. A read-only officials dashboard presents aggregated proposals and planning metrics to help explore public preferences and alternative scenarios.
 
 The project brings interactive 3D city design, AI assistance, sustainability analysis, and community-driven plan generation together, helping residents redesign their city, understand trade-offs, and see how individual ideas can contribute to a shared future.`,
-    image: "https://substackcdn.com/image/fetch/$s_!TUYL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fca131b86-724e-4e6b-b6cd-5f7c47daa599_1920x814.jpeg",
+    image: "https://snipboard.io/2G9Vyn.jpg",
     tags: ["Gemini", "MediaPipe", "React", "Three.js", "TypeScript"],
     date: "October 2026",
     teammates: [
@@ -152,9 +208,9 @@ Key Engineering Challenges:
   },
   {
     id: "Sketch Motion",
-    title: "Sketch Motion - 🏆 Centennial Hacks Winner",
+    title: "Sketch Motion",
     shortDescription:
-      "Accessible digital storytelling tool that turns two hand-drawn keyframe sketches into smooth, continuous AI-animated video clips.",
+      "Digital tool that turns two hand-drawn keyframe sketches into smooth, continuous AI-animated video clips. Won 1st @ Centennial Hacks",
     fullDescription: ` Won first place at Centennial Hacks 2026 and MLH Best Use of Gemini API Award.  
   
 Sketch Motion is an accessible digital storytelling platform that transforms hand-drawn keyframes into smooth, continuous animated sequences without requiring advanced animation skills or expensive software.
